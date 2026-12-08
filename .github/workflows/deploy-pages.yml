@@ -1,0 +1,37 @@
+# Zet elke wijziging op main automatisch live op beautystudioelst.nl
+# (Cloudflare Pages-project "beautystudioelst", waar het domein aan hangt).
+# Nodig: repository secret CLOUDFLARE_API_TOKEN met recht "Cloudflare Pages: Edit".
+name: Deploy naar Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Site-bestanden klaarzetten
+        run: |
+          mkdir -p dist
+          rsync -a ./ dist/ \
+            --exclude '.git' --exclude '.github' --exclude 'dist' \
+            --exclude 'wrangler.jsonc' --exclude 'CNAME' --exclude '.nojekyll' \
+            --exclude '.assetsignore' --exclude '*.md'
+
+      - name: Deploy naar Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 3bcf4d7c5265f322735c38fb4baf8676
+          command: pages deploy dist --project-name=beautystudioelst --branch=main --commit-dirty=true
