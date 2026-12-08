@@ -11,7 +11,7 @@
       "displayName": "Selé Beauty Studio — website",
       "type": "application/agent-card+json",
       "url": "https://beautystudioelst.nl/",
-      "description": "Wenkbrauwstudio in Elst (Gelderland), tussen Arnhem en Nijmegen: brow shape, henna, hybrid tint, brow lamination en lash lift. Ook blowouts.",
+      "description": "Wenkbrauwstudio in Elst (Gelderland), tussen Arnhem en Nijmegen: brow shape, henna, hybrid tint, brow lamination en lash lift.",
       "tags": [
         "selebeautystudio",
         "website",
@@ -25,7 +25,6 @@
         "brow lamination arnhem",
         "henna brows nijmegen",
         "wenkbrauwen verven overbetuwe",
-        "blowout elst",
         "lash lift elst"
       ],
       "version": "1.0.0",

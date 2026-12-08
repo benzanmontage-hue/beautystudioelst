@@ -459,7 +459,7 @@ footer ul a:hover,footer ul button:hover{color:#fff}
 .hair-pairs img{width:100%;aspect-ratio:1450/960;object-fit:cover}
 .hair-pairs figcaption{padding:12px 16px;font-size:.92rem;color:var(--muted)}
 
-/* prijslijst per behandeling (blowouts, lash lift) */
+/* prijslijst per behandeling (lash lift) */
 .prose .svc{list-style:none;padding:0;margin:18px 0 34px;display:grid;gap:12px}
 .prose .svc li{margin:0;color:var(--ink,#2B221D);font-size:1rem}
 .prose .svc h3{color:var(--ink,#2B221D)}
